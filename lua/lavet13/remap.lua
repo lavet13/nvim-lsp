@@ -12,6 +12,7 @@ vim.keymap.set("n", "N", "Nzzzv")
 -- next greatest remap ever : asbjornHaland
 vim.keymap.set({ "n", "v" }, "<leader>y", [["+y]])
 vim.keymap.set("n", "<leader>Y", [["+Y]])
+vim.keymap.set({ "o", "x" }, "ae", ":<C-u>normal! ggVG<CR>", { desc = "entire buffer", silent = true })
 
 vim.keymap.set({ "n", "v" }, "<leader>d", [["_d]])
 
