@@ -21,6 +21,17 @@ if vim.fn.has("win32") == 0 then
 end
 vim.opt.undofile = true
 
+-- Windows: `:!`, `:terminal` and `:r !` run Git Bash instead of cmd.exe
+if vim.fn.has("win32") == 1 then
+	local bash = require("lavet13.git-bash")
+	if bash then
+		vim.o.shell = '"' .. bash .. '"' -- quoted: "Program Files" has a space
+		vim.o.shellcmdflag = "-c" -- how bash takes a command; cmd.exe wants "/s /c"
+		vim.o.shellquote = "" -- no extra quotes around the command…
+		vim.o.shellxquote = "" -- …nor around the command with its redirection
+	end
+end
+
 vim.opt.hlsearch = false
 vim.opt.incsearch = true
 

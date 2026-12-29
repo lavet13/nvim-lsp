@@ -19,7 +19,10 @@ local default_prog
 local launch_menu
 
 if is_windows then
-	default_prog = { "G:/Programs/Git/bin/bash.exe" }
+	local bash = dofile(nvim_dir .. "/lua/lavet13/git-bash.lua")
+	-- -i -l: an interactive login shell, like the "Git Bash" shortcut opens;
+	-- no bash found: PowerShell, so the window still opens
+	default_prog = bash and { bash, "-i", "-l" } or { "powershell.exe" }
 	launch_menu = {
 		{ label = "Debian", args = { "wsl.exe", "-d", "Debian", "--cd", "~" } },
 		-- tmux inside WSL, on demand — mirror of the Linux "tmux" entry
